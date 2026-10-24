@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Loja{% endblock %}
+{% block content %}
+<h1>Produtos</h1>
+
+<div class="filters">
+    <form method="get">
+        <div>
+            <label>Buscar</label>
+            <input name="q" value="{{ q }}" placeholder="nome do produto">
+        </div>
+        <div>
+            <label>Categoria</label>
+            <select name="category">
+                <option value="">Todas</option>
+                {% for c in categories %}
+                <option value="{{ c['category'] }}" {% if c['category'] == category %}selected{% endif %}>{{ c['category'] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>Ordenar por</label>
+            <select name="sort">
+                <option value="name" {% if sort == 'name' %}selected{% endif %}>Nome</option>
+                <option value="price" {% if sort == 'price' %}selected{% endif %}>Preço</option>
+                <option value="stock" {% if sort == 'stock' %}selected{% endif %}>Estoque</option>
+            </select>
+        </div>
+        <div><button type="submit">Filtrar</button></div>
+    </form>
+</div>
+
+{% if q %}
+{# VULN(store-search-sqli, intermediária): `q` é reinserido aqui sem
+   problema (Jinja escapa por padrão), mas a CONSULTA SQL que gerou `products`
+   foi montada por concatenação de string em app/store/routes.py — o
+   problema está na query, não nesta exibição. Ver docs/VULNERABILITIES.md
+   -> SQLI-01. #}
+<p class="lead">Resultados para "{{ q }}":</p>
+{% endif %}
+
+<div class="grid grid-3">
+    {% for p in products %}
+    <div class="product-card">
+        <span class="badge badge-iniciante">{{ p['category'] }}</span>
+        <h3><a href="{{ url_for('store.product_detail', product_id=p['id']) }}">{{ p['name'] }}</a></h3>
+        <p class="price">R$ {{ "%.2f"|format(p['price_cents'] / 100) }}</p>
+        <p class="lead">Estoque: {{ p['stock'] }}</p>
+    </div>
+    {% else %}
+    <p>Nenhum produto encontrado.</p>
+    {% endfor %}
+</div>
+{% endblock %}

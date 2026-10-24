@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Mensagens{% endblock %}
+{% block content %}
+<h1>Mensagens</h1>
+<p><a class="btn" href="{{ url_for('social.compose') }}">Nova mensagem</a></p>
+
+<h2>Recebidas</h2>
+<table>
+    <thead><tr><th>De</th><th>Mensagem</th><th>Data</th></tr></thead>
+    <tbody>
+    {% for m in received %}
+        <tr>
+            <td>{{ m['sender_username'] }}</td>
+            <td><a href="{{ url_for('social.message_detail', message_id=m['id']) }}">{{ m['body'][:60] }}</a></td>
+            <td>{{ m['created_at'] }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="3">Nenhuma mensagem recebida.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>Enviadas</h2>
+<table>
+    <thead><tr><th>Para</th><th>Mensagem</th><th>Data</th></tr></thead>
+    <tbody>
+    {% for m in sent %}
+        <tr>
+            <td>{{ m['recipient_username'] }}</td>
+            <td><a href="{{ url_for('social.message_detail', message_id=m['id']) }}">{{ m['body'][:60] }}</a></td>
+            <td>{{ m['created_at'] }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="3">Nenhuma mensagem enviada.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

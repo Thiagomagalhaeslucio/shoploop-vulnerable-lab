@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Finalizar compra</h1>
+
+<table>
+    <thead><tr><th>Produto</th><th>Qtd</th></tr></thead>
+    <tbody>
+    {% for item in items %}
+        <tr><td>{{ item.product['name'] }}</td><td>{{ item.qty }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p><strong>Subtotal: R$ {{ "%.2f"|format(subtotal / 100) }}</strong></p>
+
+<form method="post" class="card">
+    <label>Endereço de entrega</label>
+    <textarea name="address" required></textarea>
+    <label>Cupom de desconto (opcional)</label>
+    <input name="discount_code" placeholder="BEMVINDO10">
+    <button type="submit">Confirmar pedido</button>
+</form>
+{% endblock %}

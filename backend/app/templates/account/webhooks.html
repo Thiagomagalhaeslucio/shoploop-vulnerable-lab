@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Webhooks{% endblock %}
+{% block content %}
+<h1>Webhooks de integração</h1>
+<p class="lead">Receba notificações de eventos (ex.: pedido criado) em um sistema externo fictício.</p>
+
+<div class="card">
+    <h2 style="margin-top:0">Novo webhook</h2>
+    <form method="post" action="{{ url_for('integrations.create_webhook') }}">
+        <label>URL de destino</label>
+        <input name="target_url" placeholder="http://127.0.0.1:5000/internal/status" required>
+        <label>Evento</label>
+        <select name="event">
+            <option value="order.created">order.created</option>
+            <option value="order.paid">order.paid</option>
+        </select>
+        <button type="submit">Cadastrar</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2 style="margin-top:0">Pré-visualizar mensagem de notificação</h2>
+    <form method="post" action="{{ url_for('integrations.preview_template') }}">
+        <label>Modelo da mensagem</label>
+        <textarea name="template" placeholder="{% raw %}Olá {{ user.username }}, seu evento {{ event }} ocorreu.{% endraw %}"></textarea>
+        <button type="submit">Pré-visualizar</button>
+    </form>
+</div>
+
+<h2>Meus webhooks</h2>
+<table>
+    <thead><tr><th>Destino</th><th>Evento</th><th>Ações</th></tr></thead>
+    <tbody>
+    {% for w in webhooks %}
+        <tr>
+            <td><code>{{ w['target_url'] }}</code></td>
+            <td>{{ w['event'] }}</td>
+            <td>
+                <form class="inline" method="post" action="{{ url_for('integrations.test_webhook', webhook_id=w['id']) }}">
+                    <button type="submit">Testar</button>
+                </form>
+                <form class="inline" method="post" action="{{ url_for('integrations.delete_webhook', webhook_id=w['id']) }}">
+                    <button class="btn-danger" type="submit">Remover</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="3">Nenhum webhook cadastrado.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

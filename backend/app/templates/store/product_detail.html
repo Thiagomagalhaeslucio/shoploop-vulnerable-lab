@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ product['name'] }}{% endblock %}
+{% block content %}
+<h1>{{ product['name'] }}</h1>
+<p class="price">R$ {{ "%.2f"|format(product['price_cents'] / 100) }}</p>
+<p>{{ product['description'] }}</p>
+
+<form method="post" action="{{ url_for('store.add_to_cart') }}">
+    <input type="hidden" name="product_id" value="{{ product['id'] }}">
+    <label>Quantidade</label>
+    <input name="qty" type="number" value="1" style="width: 90px;">
+    <button type="submit">Adicionar ao carrinho</button>
+</form>
+
+<h2>Comentários</h2>
+{% if g.user %}
+<form method="post" action="{{ url_for('social.add_comment', product_id=product['id']) }}" class="card">
+    <label>Deixe um comentário</label>
+    <textarea name="body" required></textarea>
+    <button type="submit">Comentar</button>
+</form>
+{% else %}
+<p><a href="{{ url_for('auth.login') }}">Entre</a> para comentar.</p>
+{% endif %}
+
+{% for c in comments %}
+<div class="card">
+    <p><strong>{{ c['username'] }}</strong> · {{ c['created_at'] }}</p>
+    <p>{{ c['body'] }}</p>
+</div>
+{% else %}
+<p>Nenhum comentário ainda.</p>
+{% endfor %}
+{% endblock %}

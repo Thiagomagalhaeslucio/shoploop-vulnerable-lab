@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Pré-visualização{% endblock %}
+{% block content %}
+<h1>Pré-visualização da mensagem</h1>
+<div class="card">
+    <h2 style="margin-top:0">Modelo enviado</h2>
+    <pre>{{ template_text }}</pre>
+</div>
+<div class="card">
+    <h2 style="margin-top:0">Resultado</h2>
+    {% if error %}
+        <p class="flash flash-error">Erro ao renderizar: {{ error }}</p>
+    {% else %}
+        <pre>{{ rendered }}</pre>
+    {% endif %}
+</div>
+<p><a href="{{ url_for('integrations.webhooks') }}">&larr; Voltar</a></p>
+{% endblock %}

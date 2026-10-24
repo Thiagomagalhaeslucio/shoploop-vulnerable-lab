@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Início{% endblock %}
+{% block content %}
+<h1>ShopLoop</h1>
+<p class="lead">
+    Uma loja fictícia completa — cadastro, loja, carrinho, mensagens, arquivos,
+    painel administrativo e API — construída deliberadamente com
+    vulnerabilidades reais para você praticar pentest de aplicações web.
+</p>
+<p>
+    <a class="btn" href="{{ url_for('labs.catalog') }}">Ver exercícios</a>
+    <a class="btn btn-ghost" href="{{ url_for('store.products') }}">Explorar a loja</a>
+</p>
+
+<h2>Contas de demonstração</h2>
+<table>
+    <thead><tr><th>Usuário</th><th>Senha</th><th>Papel</th></tr></thead>
+    <tbody>
+        <tr><td>alice</td><td>Password123!</td><td>customer</td></tr>
+        <tr><td>bob</td><td>Password123!</td><td>customer (hash legado)</td></tr>
+        <tr><td>carol</td><td>Password123!</td><td>premium</td></tr>
+        <tr><td>admin</td><td>AdminShoploop#2024</td><td>admin</td></tr>
+    </tbody>
+</table>
+
+<h2>Produtos em destaque</h2>
+<div class="grid grid-3">
+    {% for p in featured %}
+    <div class="product-card">
+        <h3><a href="{{ url_for('store.product_detail', product_id=p['id']) }}">{{ p['name'] }}</a></h3>
+        <p class="price">R$ {{ "%.2f"|format(p['price_cents'] / 100) }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

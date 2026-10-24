@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ShopLoop{% endblock %} · ShopLoop Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="lab-banner">
+        ⚠️ ShopLoop é um laboratório deliberadamente vulnerável. Não reutilize senhas reais. Veja
+        <a href="{{ url_for('labs.catalog') }}">a área de exercícios</a> e
+        <code>docs/SECURITY.md</code> no repositório.
+    </div>
+    <nav class="navbar">
+        <a class="brand" href="{{ url_for('main.index') }}">ShopLoop</a>
+        <div class="nav-links">
+            <a href="{{ url_for('store.products') }}">Loja</a>
+            <a href="{{ url_for('store.view_cart') }}">Carrinho</a>
+            {% if g.user %}
+                <a href="{{ url_for('store.orders') }}">Pedidos</a>
+                <a href="{{ url_for('social.inbox') }}">Mensagens</a>
+                <a href="{{ url_for('files.index') }}">Arquivos</a>
+                <a href="{{ url_for('integrations.webhooks') }}">Webhooks</a>
+                <a href="{{ url_for('labs.catalog') }}">Exercícios</a>
+                {% if g.user['role'] == 'admin' %}
+                    <a href="{{ url_for('admin.dashboard') }}">Admin</a>
+                {% endif %}
+                <a href="{{ url_for('account.settings') }}">{{ g.user['username'] }}</a>
+                <a href="{{ url_for('auth.logout') }}">Sair</a>
+            {% else %}
+                <a href="{{ url_for('labs.catalog') }}">Exercícios</a>
+                <a href="{{ url_for('auth.login') }}">Entrar</a>
+                <a href="{{ url_for('auth.register') }}">Criar conta</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                {% for category, message in messages %}
+                    <li class="flash flash-{{ category }}">{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        ShopLoop Vulnerable Web Lab — ambiente educacional, uso local apenas.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Meus pedidos{% endblock %}
+{% block content %}
+<h1>Meus pedidos</h1>
+<table>
+    <thead><tr><th>#</th><th>Status</th><th>Total</th><th>Data</th></tr></thead>
+    <tbody>
+    {% for o in orders %}
+        <tr>
+            <td><a href="{{ url_for('store.order_detail', order_id=o['id']) }}">#{{ o['id'] }}</a></td>
+            <td>{{ o['status'] }}</td>
+            <td>R$ {{ "%.2f"|format(o['total_cents'] / 100) }}</td>
+            <td>{{ o['created_at'] }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4">Nenhum pedido ainda.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

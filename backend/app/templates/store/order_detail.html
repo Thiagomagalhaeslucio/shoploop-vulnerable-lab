@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Pedido #{{ order['id'] }}{% endblock %}
+{% block content %}
+<h1>Pedido #{{ order['id'] }}</h1>
+<p>Status: {{ order['status'] }} · Endereço: {{ order['shipping_address'] }}</p>
+<table>
+    <thead><tr><th>Produto</th><th>Qtd</th><th>Preço unit.</th></tr></thead>
+    <tbody>
+    {% for item in items %}
+        <tr><td>{{ item['name'] }}</td><td>{{ item['quantity'] }}</td><td>R$ {{ "%.2f"|format(item['unit_price_cents'] / 100) }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p><strong>Total: R$ {{ "%.2f"|format(order['total_cents'] / 100) }}</strong>
+{% if order['discount_code'] %} (cupom {{ order['discount_code'] }}){% endif %}</p>
+{% endblock %}

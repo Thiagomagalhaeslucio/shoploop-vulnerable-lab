@@ -1,0 +1,18 @@
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+
+# Dados do laboratório (gerados, não versionados)
+backend/instance/
+*.db
+
+# Testes / cobertura
+.pytest_cache/
+backend/.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor / SO
+.DS_Store
+*.swp

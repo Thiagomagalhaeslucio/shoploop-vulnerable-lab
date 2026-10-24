@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Minha conta{% endblock %}
+{% block content %}
+<h1>Minha conta</h1>
+
+<div class="card">
+    <h2 style="margin-top:0">Perfil público</h2>
+    <form method="post">
+        <input type="hidden" name="action" value="update_profile">
+        <label>Nome completo</label>
+        <input name="full_name" value="{{ g.user['full_name'] or '' }}">
+        <label>Biografia (exibida em <a href="{{ url_for('account.public_profile', username=g.user['username']) }}">seu perfil público</a>)</label>
+        <textarea name="bio">{{ g.user['bio'] or '' }}</textarea>
+        <button type="submit">Salvar perfil</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2 style="margin-top:0">E-mail</h2>
+    <p>Atual: <code>{{ g.user['email'] }}</code></p>
+    <form method="post">
+        <input type="hidden" name="action" value="update_email">
+        <label>Novo e-mail</label>
+        <input name="email" type="email" required>
+        <button type="submit">Atualizar e-mail</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2 style="margin-top:0">Senha</h2>
+    <form method="post">
+        <input type="hidden" name="action" value="update_password">
+        <label>Senha atual</label>
+        <input name="current_password" type="password" required>
+        <label>Nova senha</label>
+        <input name="new_password" type="password" required minlength="8">
+        <button type="submit">Alterar senha</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2 style="margin-top:0">API</h2>
+    <p>Sua API key: <code>{{ g.user['api_key'] }}</code></p>
+    <p>Gere um token JWT em <code>POST /api/v1/auth/token</code> com seu usuário/senha.</p>
+</div>
+{% endblock %}

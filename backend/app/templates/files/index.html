@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Arquivos{% endblock %}
+{% block content %}
+<h1>Meus arquivos</h1>
+
+<form method="post" action="{{ url_for('files.upload') }}" enctype="multipart/form-data" class="card">
+    <label>Arquivo</label>
+    <input type="file" name="file" required>
+    <label>Visibilidade</label>
+    <select name="visibility">
+        <option value="private">Privado</option>
+        <option value="shared">Compartilhado (visível a todos os usuários)</option>
+    </select>
+    <button type="submit">Enviar</button>
+</form>
+
+<h2>Seus arquivos</h2>
+<table>
+    <thead><tr><th>Nome</th><th>Visibilidade</th><th>Ações</th></tr></thead>
+    <tbody>
+    {% for f in own_files %}
+        <tr>
+            <td>{{ f['original_name'] }}</td>
+            <td>{{ f['visibility'] }}</td>
+            <td><a href="{{ url_for('files.download', file_id=f['id']) }}">Baixar</a></td>
+        </tr>
+    {% else %}
+        <tr><td colspan="3">Nenhum arquivo enviado.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>Arquivos compartilhados por outros usuários</h2>
+<table>
+    <thead><tr><th>Nome</th><th>Dono</th><th>Ações</th></tr></thead>
+    <tbody>
+    {% for f in shared_files %}
+        <tr>
+            <td>{{ f['original_name'] }}</td>
+            <td>{{ f['username'] }}</td>
+            <td><a href="{{ url_for('files.download', file_id=f['id']) }}">Baixar</a></td>
+        </tr>
+    {% else %}
+        <tr><td colspan="3">Nenhum arquivo compartilhado.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

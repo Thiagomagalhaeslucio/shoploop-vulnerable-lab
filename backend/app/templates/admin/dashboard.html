@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Painel administrativo{% endblock %}
+{% block content %}
+<h1>Painel administrativo</h1>
+<div class="grid grid-3">
+    <div class="card"><h2 style="margin-top:0">{{ stats.users }}</h2>Usuários</div>
+    <div class="card"><h2 style="margin-top:0">{{ stats.orders }}</h2>Pedidos</div>
+    <div class="card"><h2 style="margin-top:0">{{ stats.products }}</h2>Produtos</div>
+</div>
+<p><a class="btn" href="{{ url_for('admin.users') }}">Gerenciar usuários</a></p>
+{% endblock %}

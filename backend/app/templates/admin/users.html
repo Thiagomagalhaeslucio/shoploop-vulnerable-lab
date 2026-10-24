@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Usuários{% endblock %}
+{% block content %}
+<h1>Usuários</h1>
+<table>
+    <thead><tr><th>ID</th><th>Usuário</th><th>E-mail</th><th>Papel</th><th>Bloqueado</th><th>Ações</th></tr></thead>
+    <tbody>
+    {% for u in users %}
+        <tr>
+            <td>{{ u['id'] }}</td>
+            <td>{{ u['username'] }}</td>
+            <td>{{ u['email'] }}</td>
+            <td>{{ u['role'] }}</td>
+            <td>{{ 'sim' if u['is_locked'] else 'não' }}</td>
+            <td>
+                <form class="inline" method="post" action="{{ url_for('admin.lock_user', user_id=u['id']) }}">
+                    <button type="submit" class="btn-ghost">Bloquear</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

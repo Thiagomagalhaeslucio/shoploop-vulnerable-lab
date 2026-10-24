@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Exercícios{% endblock %}
+{% block content %}
+<h1>Catálogo de exercícios</h1>
+<p class="lead">
+    Cada cartão descreve uma vulnerabilidade real da aplicação, sem revelar a
+    solução. Quando quiser o passo a passo completo (comportamento esperado,
+    impacto, causa técnica e correção), consulte
+    <code>docs/VULNERABILITIES.md</code> e <code>docs/SOLUTIONS.md</code> no
+    repositório.
+</p>
+
+<div class="filters">
+    <form method="get">
+        <div>
+            <label>Categoria</label>
+            <select name="category">
+                <option value="">Todas</option>
+                {% for c in categories %}
+                <option value="{{ c }}" {% if c == selected_category %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>Dificuldade</label>
+            <select name="difficulty">
+                <option value="">Todas</option>
+                {% for d in difficulties %}
+                <option value="{{ d }}" {% if d == selected_difficulty %}selected{% endif %}>{{ d }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div><button type="submit">Filtrar</button></div>
+    </form>
+</div>
+
+<div class="grid grid-2">
+{% for ex in exercises %}
+    <div class="card">
+        <span class="badge badge-{{ ex.difficulty }}">{{ ex.difficulty }}</span>
+        <span class="badge" style="background:#1c2430;color:#8b9aad;">{{ ex.category }}</span>
+        <h3>{{ ex.id }} — {{ ex.title }}</h3>
+        <p><strong>Funcionalidade:</strong> {{ ex.feature }}</p>
+        <p><strong>Pré-requisitos:</strong> {{ ex.prerequisites }}</p>
+        <p><strong>Objetivo:</strong> {{ ex.objective }}</p>
+        <p><strong>Indício:</strong> {{ ex.hints }}</p>
+        {% if g.user %}
+        <form method="post" action="{{ url_for('labs.set_progress', exercise_id=ex.id) }}">
+            <select name="status" class="status-select" onchange="this.form.submit()">
+                <option value="pendente" {% if progress.get(ex.id, 'pendente') == 'pendente' %}selected{% endif %}>Pendente</option>
+                <option value="em_andamento" {% if progress.get(ex.id) == 'em_andamento' %}selected{% endif %}>Em andamento</option>
+                <option value="concluido" {% if progress.get(ex.id) == 'concluido' %}selected{% endif %}>Concluído</option>
+            </select>
+        </form>
+        {% endif %}
+    </div>
+{% endfor %}
+</div>
+{% endblock %}

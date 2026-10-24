@@ -1,0 +1,28 @@
+# ShopLoop Vulnerable Web Lab
+#
+# ⚠️ Laboratório deliberadamente vulnerável — ver docs/SECURITY.md.
+# A porta é publicada SOMENTE em 127.0.0.1 (não em 0.0.0.0), para que o
+# laboratório não fique acessível a outras máquinas da sua rede.
+
+services:
+  shoploop:
+    build: .
+    image: shoploop-vulnerable-lab:local
+    container_name: shoploop-lab
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - shoploop-data:/app/instance
+    environment:
+      - FLASK_APP=wsgi.py
+    # Sem privilégios adicionais, sem acesso à rede do host, sem montar
+    # nada fora da pasta de dados do próprio laboratório.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: false  # a app escreve o SQLite e os uploads em /app/instance
+    restart: unless-stopped
+
+volumes:
+  shoploop-data:

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Carrinho{% endblock %}
+{% block content %}
+<h1>Carrinho</h1>
+<table>
+    <thead><tr><th>Produto</th><th>Qtd</th><th>Total</th><th></th></tr></thead>
+    <tbody>
+    {% for item in items %}
+        <tr>
+            <td>{{ item.product['name'] }}</td>
+            <td>{{ item.qty }}</td>
+            <td>R$ {{ "%.2f"|format(item.line_total / 100) }}</td>
+            <td>
+                <form method="post" action="{{ url_for('store.remove_from_cart') }}">
+                    <input type="hidden" name="product_id" value="{{ item.product['id'] }}">
+                    <button class="btn-danger" type="submit">Remover</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4">Carrinho vazio.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p><strong>Subtotal: R$ {{ "%.2f"|format(subtotal / 100) }}</strong></p>
+{% if items %}
+<a class="btn" href="{{ url_for('store.checkout') }}">Finalizar compra</a>
+{% endif %}
+{% endblock %}
