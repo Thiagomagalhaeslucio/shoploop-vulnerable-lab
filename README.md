@@ -16,6 +16,16 @@ API Security e tópicos avançados (SSRF, SSTI, condição de corrida).
 Burp Suite/ZAP/curl/scripts próprios, e entender não só *como explorar*
 cada falha, mas *por que ela existe no código* e *como corrigi-la*.
 
+## Como é por dentro
+
+A loja funciona de verdade (catálogo, carrinho, cupons, pedidos), e junto dela fica um catálogo de exercícios que guarda o seu progresso.
+
+![Catálogo da loja](docs/prints/catalogo.png)
+
+![Catálogo de exercícios](docs/prints/exercicios.png)
+
+![Painel administrativo](docs/prints/admin.png)
+
 ## Por onde começar
 
 1. Suba a aplicação (veja [Instalação](#instalação) abaixo).
