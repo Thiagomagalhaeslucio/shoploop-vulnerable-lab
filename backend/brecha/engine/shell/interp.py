@@ -552,7 +552,7 @@ class Shell:
                 inner = raw[i + 1:end - 1] if c == "`" else raw[i + 2:end - 1]
                 parts.append((self.capture(inner), in_double))
                 i = end
-            elif c == "$" and (match := re.match(r"\$(?:\{(\w+)\}|([A-Za-z_]\w*|[?$]))", raw[i:])):
+            elif c == "$" and (match := re.match(r"\$(?:\{(\w+|@|#)\}|([A-Za-z_]\w*|\d|[?$@#]))", raw[i:])):
                 parts.append((self.variable(match.group(1) or match.group(2)), in_double))
                 i += match.end()
             else:
