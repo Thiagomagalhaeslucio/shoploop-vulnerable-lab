@@ -1,0 +1,5 @@
+{% extends 'auth/moldura.html' %}{% block title %}Entrar{% endblock %}
+{% block form %}<h1>Entrar</h1><form method="post">{{ ui.csrf() }}
+<div class="campo"><label for="u">Usuário</label><input id="u" name="username" value="{{ username }}" autocomplete="username" required autofocus></div>
+<div class="campo"><label for="p">Senha</label><input id="p" name="password" type="password" autocomplete="current-password" required></div>
+<button class="bt forte">Entrar</button></form><p class="suave" style="margin-top:24px">Primeira vez aqui? <a href="{{ url_for('auth.register') }}">Criar conta</a></p>{% endblock %}

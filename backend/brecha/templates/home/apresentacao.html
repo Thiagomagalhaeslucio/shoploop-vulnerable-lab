@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}Encontre, entenda, feche{% endblock %}
+{% block shell %}<div class="ap"><header class="ap-topo"><a class="marca" href="/">{{ ui.logo() }}Brecha</a><nav class="bts"><a class="bt vazio" href="{{ url_for('auth.login') }}">Entrar</a><a class="bt" href="{{ url_for('auth.register') }}">Criar conta</a></nav></header>
+<main id="conteudo" tabindex="-1">
+<section class="ap-abre"><div><h1>Segurança se aprende abrindo a coisa.</h1><p>Você ataca um sistema de verdade, lê o rastro que deixou, corrige a causa e prova que corrigiu. Tudo no seu computador, contra alvos fictícios.</p><div class="bts"><a class="bt forte" href="{{ url_for('auth.register') }}">Começar</a><a class="bt" href="{{ url_for('auth.login') }}">Já tenho conta</a></div></div>
+<div class="demo-term" aria-label="Exemplo de sessão de laboratório"><b>aluno@estacao:~$</b> nmap -sV 10.20.0.14
+PORT     STATE  SERVICE  VERSION
+22/tcp   open   ssh      OpenSSH 9.2
+8080/tcp open   http     Jetty 9.4 <u>painel sem senha</u>
+<b>aluno@estacao:~$</b> curl -s http://10.20.0.14:8080/backup/ | head -2
+config-2026-11.tar.gz
+<i># objetivo 2 de 4 concluído</i></div></section>
+<section class="ap-num" aria-label="Conteúdo da plataforma"><div><b>{{ labs|rejectattr('challenge')|list|length }}</b><span>laboratórios</span></div><div><b>{{ labs|selectattr('challenge')|list|length }}</b><span>desafios investigativos</span></div><div><b>{{ content.lessons|length }}</b><span>aulas</span></div><div><b>{{ content.questions|length }}</b><span>questões comentadas</span></div></section>
+<section class="sec"><header><h2>{{ tracks|length }} trilhas, da base ao avançado</h2></header><ul class="lista ap-lista">{% for t in tracks %}<li style="padding:14px 0;--cor:{{ t.cor }}"><span class="trilha-nome"><b style="color:var(--tinta);font-weight:600">{{ t.nome }}</b></span><p class="suave" style="margin:4px 0 0 16px;font-size:14.5px">{{ t.resumo }}</p></li>{% endfor %}</ul></section>
+<p class="fraco" style="padding:56px 0 40px">Ferramenta de estudo. Use o que aprender só em sistemas seus ou com autorização por escrito.</p></main></div>{% endblock %}

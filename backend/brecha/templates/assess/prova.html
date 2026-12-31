@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Prova{% endblock %}
+{% block content %}<header class="cab"><div><h1>{{ 'Nivelamento' if e.kind == 'nivelamento' else 'Prova' }}</h1><p>As respostas são salvas enquanto você marca. O resultado e as explicações aparecem depois de entregar.</p></div><span class="relogio" data-relogio role="timer" hidden></span></header>
+<div class="quiz" data-prova></div>{% endblock %}
+{% block boot %}<script type="application/json" id="boot">{{ boot|tojson }}</script>{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/quiz.js') }}"></script>{% endblock %}

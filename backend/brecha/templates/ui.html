@@ -1,0 +1,26 @@
+{% macro icon(name, cls='') %}<svg class="icone {{ cls }}" aria-hidden="true"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+
+{% macro logo() %}<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffb224" d="M17 2 13 14l4 4-4 12h5l4-13-4-4 4-11z"/><path fill="currentColor" d="M3 2h12l-4 12 4 4-4 12H3zM24 2h5v28h-9l4-13-4-4z"/></svg>{% endmacro %}
+
+{% macro fenda(p, cls='', label='Progresso') %}<span class="fenda {{ cls }}{% if p >= 100 %} cheia{% endif %}" style="--p:{{ p }}" role="progressbar" aria-label="{{ label }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ p }}"></span>{% endmacro %}
+
+{# Anel de nível: dez segmentos, um por nível; o segmento em curso aparece a meia-luz. #}
+{% macro anel(n, cls='') %}<svg class="anel {{ cls }}" viewBox="-50 -50 100 100" role="img" aria-label="Nível {{ n }} de 10">
+{% for i in range(10) %}<path class="{{ 'on' if i < n else 'meio' if i == n else '' }}" transform="rotate({{ i * 36 }})" d="M3.900 -44.800A45 45 0 0 1 23 -38.700"/>{% endfor %}
+<text y="2">{{ n }}</text></svg>{% endmacro %}
+
+{% macro dif(key) %}{% set d = difficulties[key] %}<span class="dif"><i aria-hidden="true">{% for i in range(4) %}<b{% if i < d.grau %} class="on"{% endif %}></b>{% endfor %}</i>{{ d.nome }}</span>{% endmacro %}
+
+{% macro trilha(slug) %}{% if slug in content.tracks %}<span class="trilha-nome" style="--cor:{{ content.tracks[slug].cor }}">{{ content.tracks[slug].nome }}</span>{% endif %}{% endmacro %}
+{% macro cor(slug) %}--cor:{{ content.tracks[slug].cor if slug in content.tracks else '#ffb224' }}{% endmacro %}
+
+{% macro csrf() %}<input type="hidden" name="_csrf" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro calor(days) %}<div class="calor" role="img" aria-label="Dias de estudo nas últimas semanas">{% for d in days %}<i class="t{{ d.tone }}{% if loop.last %} hoje{% endif %}" title="{{ d.day.strftime('%d/%m') }}: {{ d.actions }} ações, {{ d.minutes }} min"></i>{% endfor %}</div>{% endmacro %}
+
+{% macro lab_card(lab, result, opened, env) %}
+<a class="lab" href="{{ url_for('labs.briefing', slug=lab.slug) }}" style="{{ cor(lab.track) }}" data-trilha="{{ lab.track }}" data-dif="{{ lab.difficulty }}" data-env="{{ lab.env }}" data-estado="{{ 'feito' if result else 'aberto' if opened else 'novo' }}" data-texto="{{ (lab.title ~ ' ' ~ lab.summary)|lower }}">
+  <span class="lab-topo">{{ trilha(lab.track) }}{% if result %}<span class="selo ok">{{ icon('ok') }}Feito</span>{% elif opened %}<span class="selo marca-cor">Em andamento</span>{% endif %}</span>
+  <h3>{{ lab.title }}</h3><p>{{ lab.summary }}</p>
+  <span class="lab-pe">{{ dif(lab.difficulty) }}<span>{{ env.name }}</span><span class="xp">{{ lab.xp }} XP</span></span>
+</a>{% endmacro %}

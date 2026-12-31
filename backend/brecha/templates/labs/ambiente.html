@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}{{ lab.title }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/lab.css') }}">{% endblock %}
+{% block body_class %}modo-lab{% endblock %}
+{% block shell %}<div class="mesa" style="{{ ui.cor(lab.track) }}">
+<header class="mesa-topo"><a class="bt vazio mini" href="{{ url_for('labs.briefing', slug=lab.slug) }}" aria-label="Voltar para a ficha">{{ ui.icon('volta') }}</a><div class="mesa-nome"><h1>{{ lab.title }}</h1><span class="fraco">{{ env.name }}</span></div>
+<div class="mesa-progresso"><span class="fenda grossa" data-progresso role="progressbar" aria-label="Objetivos concluídos" aria-valuemin="0" aria-valuemax="100"></span><span class="mono" data-contagem-obj></span></div><span class="mono fraco" data-tempo aria-label="Tempo nesta sessão"></span>
+<button class="bt mini" type="button" data-reiniciar>{{ ui.icon('reiniciar') }}Reiniciar</button></header>
+<main id="conteudo" class="mesa-corpo" tabindex="-1"><section class="guia" aria-label="Instruções e objetivos"><div class="abas" role="tablist"></div><div class="guia-corpo"></div></section><div class="divisor" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Redimensionar painéis"></div><section class="ambiente" aria-label="Ambiente"><div class="carregando">Preparando o ambiente…</div></section></main></div>{% endblock %}
+{% block boot %}<script type="application/json" id="boot">{{ boot|tojson }}</script>{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/lab.js') }}"></script>{% endblock %}

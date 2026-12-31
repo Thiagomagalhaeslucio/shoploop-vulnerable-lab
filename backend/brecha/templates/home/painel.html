@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set first = recs[0] if recs else None %}
+<section class="agora" style="{{ ui.cor(first.track) if first and first.track else '' }}">
+  {% if first %}<div><span class="fraco">{{ first.label }}</span><h1>{{ first.title }}</h1><p>{{ first.why }}</p><a class="bt forte" href="{{ item_url(first.kind, first.ref) }}">{{ 'Revisar agora' if first.kind == 'revisao' else 'Continuar' if s.xp else 'Começar' }}{{ ui.icon('seta') }}</a></div>
+  {% else %}<div><h1>Você passou por tudo.</h1><p>Refaça laboratórios sem pistas ou crie seus próprios cartões de revisão.</p></div>{% endif %}
+  <div class="nivel">{{ ui.anel(s.level.number, 'grande') }}<div><b>{{ s.level.name }}</b><span class="mono suave">{{ s.xp|num }} XP</span>{% if s.level.next %}<small>faltam {{ s.level.missing|num }} para {{ s.level.next_name }}</small>{% endif %}<small><a href="{{ url_for('profile.index') }}">Ver níveis</a></small></div></div>
+</section>
+<section class="regua" aria-label="Seus números">
+  <div><b>{{ s.streak.current }}<small> dia{{ 's' if s.streak.current != 1 }}</small></b><span>sequência (recorde {{ s.streak.best }})</span></div>
+  <div><b>{{ earned }}<small> / {{ goal }} XP</small></b><span>meta de hoje</span></div>
+  <div><b>{{ s.labs }}<small> / {{ s.labs_total }}</small></b><span>laboratórios</span></div>
+  <div><b>{{ s.challenges }}<small> / {{ s.challenges_total }}</small></b><span>desafios</span></div>
+  <div><b>{{ s.accuracy ~ '%' if s.accuracy is not none else '—' }}</b><span>acerto em {{ s.answers }} respostas</span></div>
+  <div><b>{{ s.seconds|duration }}</b><span>tempo de estudo</span></div>
+</section>
+<div class="colunas" style="margin-top:var(--e7)">
+<div>
+  {% if recs|length > 1 %}<section><header class="sec-cab"><h2>Também vale fazer</h2></header><ul class="lista">{% for r in recs[1:] %}<li><a class="rec" href="{{ item_url(r.kind, r.ref) }}"><b>{{ r.title }}</b><span>{{ r.why }}</span><em>{{ r.label }}</em></a></li>{% endfor %}</ul></section>{% endif %}
+  <section class="sec"><header><h2>Trilhas</h2><span class="mono fraco">{{ s.percent }}% do total</span></header><ul class="lista">{% for t, p in tracks %}<li style="--cor:{{ t.cor }}"><a class="mapa-linha" href="{{ url_for('study.track', slug=t.slug) }}"><b>{{ t.nome }}</b>{{ ui.fenda(p.percent, '', 'Progresso em ' ~ t.nome) }}<span class="mono">{{ p.done }}/{{ p.total }}</span></a></li>{% endfor %}</ul></section>
+  <section class="sec"><header><h2>XP nas últimas duas semanas</h2></header>{% set top = [week|map(attribute='xp')|max, 1]|max %}<div class="barras" role="img" aria-label="XP por dia; total de {{ week|sum(attribute='xp') }} em 14 dias">{% for d in week %}<i class="{{ 'on' if d.xp }}{{ ' hoje' if loop.last }}" style="height:{{ (100 * d.xp / top)|round }}%" title="{{ d.day.strftime('%d/%m') }}: {{ d.xp }} XP"></i>{% endfor %}</div><div class="barras-eixo"><span>{{ week[0].day.strftime('%d/%m') }}</span><span>hoje</span></div></section>
+</div>
+<aside>
+  <section class="bloco-lado"><h2>Constância</h2>{{ ui.calor(calendar) }}<p class="fraco" style="margin-top:10px;font-size:13.5px">{% if s.streak.today %}Hoje já contou.{% elif s.streak.current %}Estude hoje para não perder a sequência.{% else %}Conclua qualquer atividade para começar uma sequência.{% endif %}</p></section>
+  {% if known %}<section class="bloco-lado"><h2>Domínio por tema</h2>{% for t in known[:4] %}<div class="dominio"><span>{{ t.name }}</span>{{ ui.fenda(t.score, '', t.name) }}<span class="mono fraco">{{ t.score }}%</span></div>{% endfor %}{% if known|length > 4 %}{% for t in known[4:][-2:] %}<div class="dominio" style="--cor:var(--vermelho)"><span>{{ t.name }}</span>{{ ui.fenda(t.score, '', t.name) }}<span class="mono fraco">{{ t.score }}%</span></div>{% endfor %}{% endif %}<p style="margin-top:8px"><a href="{{ url_for('profile.index') }}">Ver todos os temas</a></p></section>{% endif %}
+  {% if near %}<section class="bloco-lado"><h2>Conquistas próximas</h2><ul class="lista">{% for a in near %}<li style="padding:10px 0"><div class="com-fenda"><b style="font-weight:500">{{ a.name }}</b><span class="mono">{{ a.value }}/{{ a.target }}</span></div><p class="fraco" style="margin:2px 0 8px;font-size:13.5px">{{ a.text }}</p>{{ ui.fenda(a.percent, '', a.name) }}</li>{% endfor %}</ul></section>{% endif %}
+  <section class="bloco-lado"><h2>Atividade recente</h2>{% if activity %}<ul class="lista">{% for a in activity %}<li class="ativ"><a href="{{ item_url(a.kind, a.ref) }}" style="color:inherit">{{ a.title }}</a>{% if a.xp %}<span class="xp">+{{ a.xp }}</span>{% endif %}<small>{{ a.created_at|ago }}</small></li>{% endfor %}</ul>{% else %}<p class="fraco">Nada ainda. O que você concluir aparece aqui.</p>{% endif %}</section>
+</aside></div>
+{% endblock %}

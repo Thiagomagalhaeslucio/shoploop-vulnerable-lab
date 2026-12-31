@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block shell %}<main class="entrada" id="conteudo" tabindex="-1">
+<section class="entrada-arte"><a class="marca" href="/">{{ ui.logo() }}Brecha</a><blockquote>Encontre. Entenda. Feche.</blockquote><p class="longo">Tudo roda neste computador. Os alvos são fictícios, os dados mudam a cada tentativa e nenhum comando sai daqui.</p></section>
+<section class="entrada-form">{% for kind, text in get_flashed_messages(with_categories=true) %}<div class="aviso {{ kind }}" role="alert">{{ text }}</div>{% endfor %}{% block form %}{% endblock %}</section></main>{% endblock %}

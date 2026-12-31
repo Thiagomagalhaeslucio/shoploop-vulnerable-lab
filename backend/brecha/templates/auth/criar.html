@@ -1,0 +1,6 @@
+{% extends 'auth/moldura.html' %}{% block title %}Criar conta{% endblock %}
+{% block form %}<h1>Criar conta</h1>{% if first %}<div class="aviso info">Esta é a primeira conta desta instalação, então ela será a de administração.</div>{% endif %}<form method="post">{{ ui.csrf() }}
+<div class="campo"><label for="u">Usuário</label><input id="u" name="username" value="{{ username }}" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\-]+" autofocus><small>Letras, números, ponto, hífen e sublinhado.</small></div>
+<div class="campo"><label for="d">Como quer ser chamado(a) <span class="fraco">(opcional)</span></label><input id="d" name="display_name" value="{{ display_name }}" maxlength="40" autocomplete="nickname"></div>
+<div class="campo"><label for="p">Senha</label><input id="p" name="password" type="password" autocomplete="new-password" required minlength="10"><small>Mínimo de 10 caracteres. Três ou quatro palavras soltas funcionam bem.</small></div>
+<button class="bt forte">Criar conta</button></form><p class="suave" style="margin-top:24px">Já tem conta? <a href="{{ url_for('auth.login') }}">Entrar</a></p>{% endblock %}

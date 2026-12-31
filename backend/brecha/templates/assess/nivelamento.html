@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Nivelamento{% endblock %}
+{% block content %}<div style="max-width:680px"><h1>Por onde começar</h1><p class="suave" style="margin:14px 0 22px;font-size:17px">São {{ count }} perguntas curtas sobre todas as áreas. Marque "não sei" sem medo: o resultado serve só para sugerir a primeira trilha e evitar que você perca tempo com o que já domina.</p>
+{% if placement %}<div class="aviso info">Você já fez. Sugestão atual: <b>{{ suggestion[0].nome }}</b>. {{ suggestion[1] }}</div>{% endif %}
+<form method="post" class="bts">{{ ui.csrf() }}<button class="bt forte">{{ 'Refazer' if placement else 'Começar' }}{{ ui.icon('seta') }}</button><a class="bt vazio" href="{{ url_for('home.index') }}">{{ 'Voltar ao painel' if placement else 'Pular e começar do zero' }}</a></form></div>{% endblock %}

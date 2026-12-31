@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}Laboratórios{% endblock %}
+{% block content %}<header class="cab"><div><h1>Laboratórios</h1><p>Cada um abre um ambiente próprio, com dados gerados para você. Reiniciar troca os dados, então a resposta de ontem não serve hoje.</p></div></header>
+<form class="filtros" data-filtro=".lab" onsubmit="return false" role="search">
+<input type="search" name="texto" placeholder="Filtrar por nome ou assunto" aria-label="Filtrar">
+<select name="trilha" aria-label="Trilha"><option value="">Todas as trilhas</option>{% for t in content.tracks.values() %}<option value="{{ t.slug }}">{{ t.nome }}</option>{% endfor %}</select>
+<select name="dif" aria-label="Dificuldade"><option value="">Qualquer dificuldade</option>{% for k, d in difficulties.items() %}<option value="{{ k }}">{{ d.nome }}</option>{% endfor %}</select>
+<select name="env" aria-label="Ambiente"><option value="">Qualquer ambiente</option>{% for k in labs|map(attribute='env')|unique %}<option value="{{ k }}">{{ envs[k].name }}</option>{% endfor %}</select>
+<select name="estado" aria-label="Situação"><option value="">Todos</option><option value="novo">Não iniciados</option><option value="aberto">Em andamento</option><option value="feito">Feitos</option></select></form>
+<p class="fraco" data-contagem aria-live="polite">{{ labs|length }} laboratórios</p>
+<div class="cat">{% for lab in labs %}{{ ui.lab_card(lab, results.get(lab.slug), lab.slug in opened, envs[lab.env]) }}{% endfor %}</div>
+<div class="vazio-aviso" data-sem-resultado hidden><b>Nenhum laboratório com esses filtros</b>Tire um deles para ver mais.</div>{% endblock %}

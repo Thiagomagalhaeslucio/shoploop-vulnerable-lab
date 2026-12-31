@@ -1,0 +1,40 @@
+{% import 'ui.html' as ui with context %}
+<!doctype html>
+<html lang="pt-br"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Painel{% endblock %} · Brecha</title>
+<meta name="description" content="Treinamento prático de cibersegurança em laboratórios locais.">
+<meta name="csrf" content="{{ csrf_token() }}"><meta name="theme-color" content="#0d1012">
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ url_for('static', filename='fonts/bricolage.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/paginas.css') }}">
+{% block head %}{% endblock %}
+</head><body class="{% block body_class %}{% endblock %}">
+{% include 'icones.html' %}
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+{% block shell %}
+<div class="casca">
+<header class="topo-movel"><button class="bt vazio" type="button" data-menu aria-expanded="false" aria-controls="lateral" aria-label="Abrir menu">{{ ui.icon('menu') }}</button>
+<a class="marca" href="{{ url_for('home.index') }}">{{ ui.logo() }}Brecha</a><button class="bt vazio" type="button" data-busca aria-label="Buscar">{{ ui.icon('busca') }}</button></header>
+<aside class="lateral" id="lateral">
+  <a class="marca" href="{{ url_for('home.index') }}">{{ ui.logo() }}Brecha</a>
+  <nav class="menu" aria-label="Principal">
+  {% macro item(ep, icone, texto, prefixo, conta=0) %}<li><a href="{{ url_for(ep) }}"{% if (prefixo == '/' and request.path == '/') or (prefixo != '/' and request.path.startswith(prefixo)) %} aria-current="page"{% endif %}>{{ ui.icon(icone) }}{{ texto }}{% if conta %}<span class="conta" aria-label="{{ conta }} para hoje">{{ conta }}</span>{% endif %}</a></li>{% endmacro %}
+  <ul>{{ item('home.index', 'painel', 'Painel', '/') }}{{ item('study.tracks', 'trilha', 'Trilhas', '/trilhas') }}{{ item('labs.catalog', 'lab', 'Laboratórios', '/laboratorios') }}{{ item('labs.challenges', 'desafio', 'Desafios', '/desafios') }}{{ item('labs.shoploop', 'loja', 'ShopLoop', '/shoploop') }}</ul>
+  <ul>{{ item('assess.index', 'prova', 'Avaliações', '/avaliacoes') }}{{ item('assess.review_page', 'revisao', 'Revisão', '/revisao', me.due if me) }}{{ item('arsenal.index', 'arsenal', 'Arsenal', '/arsenal') }}</ul>
+  <ul>{{ item('portfolio.index', 'portfolio', 'Portfólio', '/portfolio') }}{{ item('profile.achievements_page', 'conquista', 'Conquistas', '/conquistas') }}{{ item('profile.ranking', 'ranking', 'Ranking', '/ranking') }}{% if g.user.role == 'admin' %}{{ item('admin.index', 'admin', 'Administração', '/admin') }}{% endif %}</ul>
+  <button class="bt vazio mini" type="button" data-busca>{{ ui.icon('busca') }}Buscar <kbd>Ctrl K</kbd></button>
+  </nav>
+  <div class="quem"><a href="{{ url_for('profile.index') }}">{{ ui.anel(me.level.number) }}<span style="min-width:0"><b>{{ g.user.display_name }}</b><small>{{ me.level.name }}{% if me.streak.current %} · {{ me.streak.current }} dia{{ 's' if me.streak.current > 1 }}{% endif %}</small></span></a>
+  <form method="post" action="{{ url_for('auth.logout') }}">{{ ui.csrf() }}<button class="bt vazio mini" aria-label="Sair">{{ ui.icon('sair') }}</button></form></div>
+</aside>
+<main class="principal {% block main_class %}{% endblock %}" id="conteudo" tabindex="-1">
+{% for kind, text in get_flashed_messages(with_categories=true) %}<div class="aviso {{ kind }}" role="{{ 'alert' if kind == 'erro' else 'status' }}">{{ text }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main></div>
+{% endblock %}
+<div class="torradas" aria-live="polite"></div>
+{% if g.user %}<dialog class="paleta" aria-label="Busca rápida"><input type="search" placeholder="Buscar aula, laboratório, comando…" aria-label="Buscar" autocomplete="off"><ul role="listbox"></ul></dialog>{% endif %}
+{% block boot %}{% endblock %}
+<script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>{% block scripts %}{% endblock %}
+</body></html>

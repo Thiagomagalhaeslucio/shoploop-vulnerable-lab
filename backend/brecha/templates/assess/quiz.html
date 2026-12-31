@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}{{ q.titulo }}{% endblock %}
+{% block content %}<nav class="migalha">{% if place %}<a href="{{ url_for('study.track', slug=q.trilha) }}">{{ content.tracks[q.trilha].nome }}</a>{% else %}<a href="{{ url_for('assess.index') }}">Avaliações</a>{% endif %}</nav><header class="cab"><div><h1>{{ q.titulo }}</h1></div></header>
+<div class="quiz" data-quiz></div>{% endblock %}
+{% block boot %}<script type="application/json" id="boot">{{ boot|tojson }}</script>{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/quiz.js') }}"></script>{% endblock %}
