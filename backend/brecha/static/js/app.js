@@ -19,6 +19,9 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('submit', (e) => { const q = e.target.dataset.confirma; if (q && !window.confirm(q)) e.preventDefault(); });
 
+// Seletores que reenviam o formulário (a CSP não aceita `onchange` no HTML)
+for (const el of $$('[data-autoenvio]')) el.addEventListener('change', () => el.form.requestSubmit());
+
 // Copiar blocos de código
 export function wireCopy(root = document) {
   for (const f of $$('[data-copiar]', root)) {
@@ -45,6 +48,7 @@ for (const form of $$('[data-filtro]')) {
   };
   for (const [k, v] of new URLSearchParams(location.search)) if (form.elements[k]) form.elements[k].value = v;
   form.addEventListener('input', apply);
+  form.addEventListener('submit', (e) => e.preventDefault());
   if (location.search.length > 1) apply();
 }
 

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block title %}Laboratórios{% endblock %}
 {% block content %}<header class="cab"><div><h1>Laboratórios</h1><p>Cada um abre um ambiente próprio, com dados gerados para você. Reiniciar troca os dados, então a resposta de ontem não serve hoje.</p></div></header>
-<form class="filtros" data-filtro=".lab" onsubmit="return false" role="search">
+<form class="filtros" data-filtro=".lab" role="search">
 <input type="search" name="texto" placeholder="Filtrar por nome ou assunto" aria-label="Filtrar">
 <select name="trilha" aria-label="Trilha"><option value="">Todas as trilhas</option>{% for t in content.tracks.values() %}<option value="{{ t.slug }}">{{ t.nome }}</option>{% endfor %}</select>
 <select name="dif" aria-label="Dificuldade"><option value="">Qualquer dificuldade</option>{% for k, d in difficulties.items() %}<option value="{{ k }}">{{ d.nome }}</option>{% endfor %}</select>

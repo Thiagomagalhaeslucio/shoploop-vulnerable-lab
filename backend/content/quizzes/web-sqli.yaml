@@ -1,0 +1,51 @@
+titulo: Injeção de SQL
+trilha: web
+questoes:
+  - id: sqli-causa
+    tipo: unica
+    topico: sqli
+    enunciado: Qual é a **causa** de uma injeção de SQL?
+    opcoes:
+      - {t: "A senha do banco é fraca", porque: "A aplicação já está autenticada quando a injeção acontece. A força da senha não muda nada."}
+      - {t: "A entrada do usuário é juntada ao texto do comando", certa: true, porque: "O banco recebe um texto só e não tem como saber qual parte era dado."}
+      - {t: "O site não usa HTTPS", porque: "HTTPS protege o caminho entre navegador e servidor. A entrada maliciosa chega cifrada e funciona do mesmo jeito."}
+      - {t: "O banco está desatualizado", porque: "O banco faz exatamente o que o comando pede. A falha está em quem montou o comando."}
+    explicacao: Injeção é sempre confusão entre dado e instrução. Vale para SQL, para comandos do sistema e para HTML.
+  - id: sqli-correcao
+    tipo: unica
+    topico: sqli
+    enunciado: Qual destas linhas está **corrigida**?
+    opcoes:
+      - {t: '`db.execute("… WHERE id = " + str(id))`', porque: "Continua juntando texto. Se `id` vier como texto, o conteúdo entra no comando."}
+      - {t: '`db.execute("… WHERE nome = ?", (nome,))`', certa: true, porque: "O comando vai pronto e o valor vai à parte."}
+      - {t: "`db.execute(f\"… WHERE nome = '{nome.replace(chr(39), '')}'\")`", porque: "Tirar aspas estraga nomes reais e deixa a mistura entre dado e comando intacta."}
+      - {t: "`db.execute(\"… WHERE nome = '%s'\" % nome)`", porque: "O `%` aqui é formatação do Python, feita antes de o banco ver qualquer coisa. Parece parâmetro, mas não é."}
+    explicacao: O teste é simples. Se o valor já está dentro do texto quando `execute` é chamado, não há parametrização.
+  - id: sqli-ordenacao
+    tipo: unica
+    topico: validacao
+    nivel: intermediario
+    enunciado: A coluna de ordenação vem da URL. Como tratar isso com segurança?
+    opcoes:
+      - {t: "Usar `ORDER BY ?` com o nome da coluna como parâmetro", porque: "O banco trataria o nome como um texto fixo e a ordenação não teria efeito."}
+      - {t: "Comparar com uma lista fechada de colunas permitidas", certa: true, porque: "Nomes de coluna não aceitam parâmetro, então o valor que entra no comando precisa sair do seu código."}
+      - {t: "Colocar o valor entre aspas", porque: "A entrada pode trazer a aspa que fecha a sua."}
+      - {t: "Limitar a 20 caracteres", porque: "Tamanho não separa dado de comando."}
+    explicacao: Identificadores são parte do comando. A saída é escolher entre valores que você escreveu.
+  - id: sqli-erro
+    tipo: vf
+    topico: sqli
+    enunciado: Esconder a mensagem de erro do banco elimina a injeção de SQL.
+    resposta: false
+    explicacao: A consulta continua aceitando comando de fora. Sem o erro, quem ataca passa a observar diferenças sutis na resposta.
+  - id: sqli-camadas
+    tipo: associacao
+    topico: sqli
+    nivel: intermediario
+    enunciado: Ligue cada medida ao que ela faz.
+    pares:
+      - ["Consulta parametrizada", "Elimina a causa"]
+      - ["Conta do banco só com leitura", "Reduz o estrago"]
+      - ["Alerta para aspas em buscas", "Avisa da tentativa"]
+      - ["Erro genérico na tela", "Entrega menos pistas"]
+    explicacao: Só a primeira corrige. As outras três continuam valendo a pena, porque nenhuma correção é perfeita em todos os pontos do código.

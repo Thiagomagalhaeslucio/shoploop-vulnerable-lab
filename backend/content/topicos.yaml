@@ -1,0 +1,55 @@
+# slug: {nome, area}. A área é a trilha onde o assunto é ensinado.
+triade-cid: {nome: "Confidencialidade, integridade e disponibilidade", area: fundamentos}
+risco: {nome: "Ameaça, vulnerabilidade e risco", area: fundamentos}
+etica: {nome: "Ética, escopo e autorização", area: fundamentos}
+senhas: {nome: "Senhas e autenticação", area: fundamentos}
+engenharia-social: {nome: "Engenharia social", area: fundamentos}
+tcp-ip: {nome: "TCP/IP e portas", area: redes}
+subredes: {nome: "Endereçamento e sub-redes", area: redes}
+dns: {nome: "DNS", area: redes}
+trafego: {nome: "Análise de tráfego", area: redes}
+firewall: {nome: "Firewall e segmentação", area: redes}
+varredura: {nome: "Varredura de portas e serviços", area: redes}
+shell: {nome: "Linha de comando", area: linux}
+permissoes: {nome: "Permissões e donos", area: linux}
+processos: {nome: "Processos, serviços e agendamento", area: linux}
+escalada: {nome: "Escalada de privilégio", area: linux}
+hardening: {nome: "Endurecimento de servidores", area: linux}
+http: {nome: "HTTP, sessões e cookies", area: web}
+sqli: {nome: "Injeção de SQL", area: web}
+xss: {nome: "Cross-site scripting", area: web}
+csrf: {nome: "Falsificação de requisição", area: web}
+controle-acesso: {nome: "Controle de acesso", area: web}
+injecao: {nome: "Injeção de comandos e templates", area: web}
+arquivos: {nome: "Upload e caminhos de arquivo", area: web}
+ssrf: {nome: "SSRF", area: web}
+logica: {nome: "Falhas de lógica e concorrência", area: web}
+tokens: {nome: "Tokens, JWT e OAuth", area: web}
+desserializacao: {nome: "Desserialização insegura", area: web}
+metodologia: {nome: "Metodologia de teste de invasão", area: pentest}
+reconhecimento: {nome: "Reconhecimento", area: pentest}
+pivo: {nome: "Movimento lateral", area: pentest}
+relatorio: {nome: "Relatório técnico e severidade", area: pentest}
+logs: {nome: "Registros e consultas", area: blue}
+deteccao: {nome: "Detecção e regras", area: blue}
+triagem: {nome: "Triagem de alertas", area: blue}
+resposta: {nome: "Resposta a incidentes", area: blue}
+evidencia: {nome: "Evidência e cadeia de custódia", area: forense}
+artefatos: {nome: "Arquivos, metadados e assinaturas", area: forense}
+linha-do-tempo: {nome: "Linha do tempo", area: forense}
+osint: {nome: "Fontes abertas", area: osint}
+exposicao: {nome: "Exposição e pegada digital", area: osint}
+iam: {nome: "Identidade e permissões na nuvem", area: cloud}
+armazenamento: {nome: "Armazenamento na nuvem", area: cloud}
+conteineres: {nome: "Contêineres e Kubernetes", area: cloud}
+validacao: {nome: "Validação de entrada e saída", area: appsec}
+revisao-codigo: {nome: "Revisão de código", area: appsec}
+dependencias: {nome: "Dependências e cadeia de suprimentos", area: appsec}
+segredos: {nome: "Gestão de segredos", area: appsec}
+simetrica: {nome: "Criptografia simétrica", area: cripto}
+assimetrica: {nome: "Criptografia assimétrica e TLS", area: cripto}
+hash: {nome: "Hash, HMAC e guarda de senhas", area: cripto}
+codificacao: {nome: "Codificação não é cifra", area: cripto}
+injecao-prompt: {nome: "Injeção de prompt", area: ia}
+agentes: {nome: "Agentes e ferramentas de IA", area: ia}
+dados-ia: {nome: "Dados e privacidade em IA", area: ia}

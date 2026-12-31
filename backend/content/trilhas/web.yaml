@@ -1,0 +1,13 @@
+nome: Segurança web
+ordem: 4
+nivel: iniciante
+cor: "#ff8a5c"
+resumo: Como aplicações web falham, como provar a falha num ambiente autorizado e, principalmente, como corrigir a causa.
+objetivos:
+  - Explicar onde uma entrada do visitante deixa de ser dado e vira comando
+  - Provar uma injeção de SQL e escrever a correção
+  - Separar a causa de uma falha dos remendos que só a escondem
+competencias: [HTTP, Injeção de SQL, Consultas parametrizadas, Relatório de falha]
+modulos:
+  - titulo: Injeção de SQL
+    itens: ["aula:sqli-fundamentos", "lab:web-sqli-login", "quiz:web-sqli", "lab:web-sqli-union", "lab:web-sqli-cega"]

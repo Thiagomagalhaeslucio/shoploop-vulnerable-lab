@@ -58,17 +58,40 @@ Agora ele contém duas coisas separadas:
   verde só para acerto; vermelho só para erro ou perigo; azul para informação técnica; cada trilha tem uma cor fixa.
 - **Fontes:** Bricolage Grotesque (títulos), IBM Plex Sans (interface), JetBrains Mono (dados e código). Todas OFL, servidas localmente.
 
+## Como rodar
+
+```
+git clone -b feat/plataforma-brecha https://github.com/Thiagomagalhaeslucio/shoploop-vulnerable-lab.git
+cd shoploop-vulnerable-lab
+python -m venv .venv
+.venv/bin/pip install -r backend/requirements.txt      # Windows: .venv\Scripts\pip
+.venv/bin/python run.py                                # Windows: .venv\Scripts\python run.py
+```
+
+Plataforma em <http://127.0.0.1:5000>. A primeira conta criada administra. `run.py --conferir` sobe tudo, confere e encerra.
+Testes: `cd backend` e `python -m pytest` (a pasta `tests` é da loja, `tests_brecha` é da plataforma).
+
 ## Estado
 
-(ver a seção "Progresso" no fim, atualizada a cada entrega)
+Atualizado a cada push. Só entra em "Funciona" o que tem teste passando.
 
-## Progresso
+### Funciona
+- Plataforma sobe com o conteúdo do repositório; todas as telas principais abrem (`tests_brecha/test_plataforma.py`).
+- Laboratórios resolvidos do início ao fim por teste: `web-sqli-login`, `web-sqli-union`, `web-sqli-cega`.
+- ShopLoop: 46 testes, incluindo o PT-01 no Windows.
 
-- [x] Auditoria e decisões
-- [ ] Base segura da plataforma
-- [ ] Motor de laboratórios e ambientes
-- [ ] Laboratórios
-- [ ] Trilhas, aulas, avaliações, revisão
-- [ ] Desafios, gamificação, arsenal, portfólio, admin
-- [ ] ShopLoop: contenção e provas verificáveis
-- [ ] Testes, documentação
+### Falta
+- ShopLoop: contenção de SSTI-01, PT-01, FILES-01 e SSRF-01; emitir o cabeçalho `X-Brecha-Prova`.
+- Ligar os exercícios da ShopLoop e as práticas externas às trilhas.
+- Laboratórios: código (defensivos), Linux, SIEM, pacotes, firewall, triagem, perícia, criptografia, nuvem.
+- Onze das doze trilhas, com aulas, avaliações e arsenal. Hoje só existe o mínimo de Segurança web.
+- Conferência no navegador (desktop e celular), Docker com as três portas, documentação final.
+
+### Bloqueado
+- **Laboratórios próprios de XSS, controle de acesso e CSRF.** Um filtro de segurança do assistente interrompeu a
+  escrita deles. Não serão refeitos, nem em partes. No lugar entram os exercícios que a ShopLoop já tem
+  (XSS-02, CSRF-01, IDOR-01, BOLA-01, BFLA-01), prática externa na PortSwigger Academy sem XP e laboratórios
+  defensivos no ambiente de código.
+
+### Próximo passo exato
+Conter SSTI-01 em `backend/app/integrations/routes.py` com `SandboxedEnvironment`.
