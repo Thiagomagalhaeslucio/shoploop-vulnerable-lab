@@ -4,6 +4,7 @@ from flask import abort, current_app, flash, g, redirect, render_template, reque
 from werkzeug.utils import secure_filename
 
 from ..auth.session import login_required
+from ..containment import jail_path
 from ..db import execute_db, query_db
 from . import bp
 
@@ -48,9 +49,12 @@ def upload():
     # escreve fora da pasta do usuário. Também não há validação de
     # extensão/tipo de conteúdo (ver FILES-02 em docs/VULNERABILITIES.md).
     stored_name = original_name
-    dest_path = os.path.join(_user_dir(g.user["id"]), stored_name)
-    dest_dir = os.path.dirname(dest_path)
-    os.makedirs(dest_dir, exist_ok=True)
+    # Contenção (ver app/containment.py): o nome bruto ainda é usado, então a
+    # travessia ainda escapa da pasta do próprio usuário (FILES-01 continua
+    # explorável). Mas a jaula garante que o destino não saia da pasta de
+    # uploads — não dá para sobrescrever o banco nem arquivos do sistema.
+    dest_path = jail_path(current_app.config["UPLOAD_FOLDER"], str(g.user["id"]), stored_name)
+    os.makedirs(os.path.dirname(dest_path), exist_ok=True)
     uploaded.save(dest_path)
 
     execute_db(
@@ -91,8 +95,11 @@ def raw():
     if not name:
         abort(400)
 
-    base = current_app.config["UPLOAD_FOLDER"]
-    target = os.path.join(base, owner, name)  # sem os.path.realpath / checagem de prefixo
+    # Contenção (ver app/containment.py): o caminho ainda é montado com `owner`
+    # e `name` sem sanitizar, então a travessia ainda lê arquivos de outros
+    # usuários dentro da pasta de uploads (PT-01 continua explorável). A jaula
+    # impede apenas que a leitura saia dessa pasta (ex.: o banco em instance/).
+    target = jail_path(current_app.config["UPLOAD_FOLDER"], owner, name)
     if not os.path.isfile(target):
         abort(404)
     return send_file(target)

@@ -78,10 +78,15 @@ Atualizado a cada push. Só entra em "Funciona" o que tem teste passando.
 ### Funciona
 - Plataforma sobe com o conteúdo do repositório; todas as telas principais abrem (`tests_brecha/test_plataforma.py`).
 - Laboratórios resolvidos do início ao fim por teste: `web-sqli-login`, `web-sqli-union`, `web-sqli-cega`.
-- ShopLoop: 46 testes, incluindo o PT-01 no Windows.
+- ShopLoop: 25 falhas e 49 testes (incluindo o PT-01 no Windows).
+- ShopLoop contido (o ataque não sai da sua máquina), sem perder a falha — cada
+  um com um teste de exploração e um de jaula (`app/containment.py`):
+  SSTI-01 em `SandboxedEnvironment`; PT-01 e FILES-01 presos à pasta de uploads;
+  SSRF-01 preso ao loopback.
 
 ### Falta
-- ShopLoop: contenção de SSTI-01, PT-01, FILES-01 e SSRF-01; emitir o cabeçalho `X-Brecha-Prova`.
+- `X-Brecha-Prova`: a ShopLoop ainda não emite o cabeçalho que a tela de resgate
+  da plataforma espera. **Adiado** nesta tarefa, por acoplar a loja à Brecha.
 - Ligar os exercícios da ShopLoop e as práticas externas às trilhas.
 - Laboratórios: código (defensivos), Linux, SIEM, pacotes, firewall, triagem, perícia, criptografia, nuvem.
 - Onze das doze trilhas, com aulas, avaliações e arsenal. Hoje só existe o mínimo de Segurança web.
@@ -94,4 +99,5 @@ Atualizado a cada push. Só entra em "Funciona" o que tem teste passando.
   defensivos no ambiente de código.
 
 ### Próximo passo exato
-Conter SSTI-01 em `backend/app/integrations/routes.py` com `SandboxedEnvironment`.
+Revisar `docs/VULNERABILITIES.md` e `docs/SOLUTIONS.md` (as 25 falhas) e o README
+(como subir só a ShopLoop) — e documentar a camada de contenção em `docs/SECURITY.md`.

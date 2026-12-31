@@ -1,11 +1,28 @@
 import secrets
 
-from flask import abort, flash, g, jsonify, redirect, render_template, render_template_string, request, url_for
+from flask import abort, flash, g, jsonify, redirect, render_template, request, url_for
+from jinja2.sandbox import SandboxedEnvironment
 
 from ..auth.session import login_required
 from ..db import execute_db, query_db
 from . import bp
 from .ssrf import fetch_url
+
+# Contenção do SSTI-01 (ver app/containment.py): a injeção de template continua
+# acontecendo — o texto do usuário é avaliado como template Jinja2 —, mas num
+# ambiente isolado. `{{ 7*7 }}` ainda dá 49 e dá para ler o contexto; o que o
+# sandbox barra é o acesso a `__class__`/`__globals__` que levaria a execução de
+# código Python na máquina. A correção do exercício (não renderizar entrada do
+# usuário como template) está em docs/SOLUTIONS.md.
+_preview_env = SandboxedEnvironment(autoescape=False)
+
+
+class _FakeInternals:
+    """Objeto fictício no contexto do preview: dá algo para a SSTI revelar sem
+    expor nenhum segredo ou dado real da aplicação."""
+
+    api_key = "preview-fake-key-nao-e-segredo"
+    region = "lab-local"
 
 
 # --- "Serviços internos" simulados ------------------------------------
@@ -110,7 +127,14 @@ def preview_template():
     """
     template_text = request.form.get("template", "")
     try:
-        rendered = render_template_string(template_text, user=g.user, event="order.created")
+        # A entrada do usuário ainda é avaliada como template (a falha), mas no
+        # ambiente isolado _preview_env (a contenção). O contexto expõe só dados
+        # fictícios, nunca g.user inteiro, para a SSTI não vazar segredo real.
+        rendered = _preview_env.from_string(template_text).render(
+            user={"username": g.user["username"], "full_name": g.user["full_name"]},
+            event="order.created",
+            config=_FakeInternals(),
+        )
         error = None
     except Exception as exc:  # noqa: BLE001 - exercício educacional
         rendered = None
