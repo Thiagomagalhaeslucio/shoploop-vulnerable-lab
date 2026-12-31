@@ -21,6 +21,30 @@ operacional.
   `5000:5000`, justamente para não aceitar conexões de outras máquinas na
   rede).
 
+## Camada de contenção (as falhas continuam, o ataque não escapa)
+
+As vulnerabilidades são **reais e exploráveis** — a falha de lógica continua
+no código de cada rota, e os testes em `backend/tests/exploits/` provam isso.
+O que o módulo `backend/app/containment.py` acrescenta é uma jaula que limita o
+*alcance* de quatro ataques avançados à própria máquina do laboratório, para
+você poder praticar localmente sem risco de o ataque escapar. Isto **não** é a
+correção dos exercícios (essa está em `docs/SOLUTIONS.md`):
+
+- **SSTI-01** — a injeção de template ainda é avaliada (`{{ 7*7 }}` dá `49` e
+  dá para ler o contexto), mas num `SandboxedEnvironment` do Jinja2, que barra
+  o acesso a `__class__`/`__globals__`. Ou seja: injeção sim, execução de
+  código Python na sua máquina não.
+- **PT-01 / FILES-01** — a travessia de caminho ainda escapa da pasta do
+  próprio usuário, mas fica presa à pasta de uploads dentro de `instance/`.
+  Não dá para ler o banco (`lab.db`) nem escrever fora dela.
+- **SSRF-01** — a checagem de destino continua enganável, mas a requisição só
+  prossegue se o host resolver para o *loopback*, e sem seguir redirecionamentos.
+  O SSRF alcança os serviços internos simulados, mas nunca sai para a internet,
+  a rede local ou endpoints de metadados de nuvem.
+
+Cada item tem um teste que prova a exploração e outro que prova a jaula (em
+`backend/tests/exploits/test_advanced_exploits.py` e `test_files_exploits.py`).
+
 ## O que você NUNCA deve fazer com este laboratório
 
 - **Não** exponha a porta 5000 (ou a que você escolher) para a internet —

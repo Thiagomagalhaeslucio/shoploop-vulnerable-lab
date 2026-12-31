@@ -99,5 +99,8 @@ Atualizado a cada push. Só entra em "Funciona" o que tem teste passando.
   defensivos no ambiente de código.
 
 ### Próximo passo exato
-Revisar `docs/VULNERABILITIES.md` e `docs/SOLUTIONS.md` (as 25 falhas) e o README
-(como subir só a ShopLoop) — e documentar a camada de contenção em `docs/SECURITY.md`.
+Tarefa focada na ShopLoop concluída: 25 falhas + 49 testes, contenção com teste
+de exploração e de jaula, docs (VULNERABILITIES/SOLUTIONS cobrem as 25, contenção
+em SECURITY.md) e README com "subir só a ShopLoop". Pendência adiada: emitir o
+cabeçalho `X-Brecha-Prova` na loja (acopla à plataforma). Retomar os labs da
+Brecha (Linux, SIEM, etc.) quando voltar ao escopo da plataforma.

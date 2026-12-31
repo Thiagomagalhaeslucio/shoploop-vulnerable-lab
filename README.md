@@ -61,6 +61,22 @@ flask seed-db                    # cria o schema e popula dados fictícios
 flask run                        # http://127.0.0.1:5000
 ```
 
+#### Subir só a ShopLoop
+
+Se você quer apenas a loja vulnerável (sem a plataforma Brecha), é exatamente
+o comando acima:
+
+- **Comando:** `flask run` (com `FLASK_APP=wsgi.py`, depois de `flask seed-db`).
+- **Porta:** `http://127.0.0.1:5000`.
+- **Aviso:** o servidor escuta **apenas em `127.0.0.1`** — rode só assim, nunca
+  em `0.0.0.0` nem com encaminhamento de porta. É um ambiente deliberadamente
+  vulnerável; mantê-lo no loopback é parte da segurança (ver
+  [`docs/SECURITY.md`](docs/SECURITY.md)).
+
+> Observação: quando a loja sobe junto da plataforma Brecha via `python run.py`
+> (na raiz do repositório), ela é servida em `http://127.0.0.1:5002`, também só
+> no loopback. Para estudar as 25 falhas, os dois caminhos servem a mesma loja.
+
 ### Opção B — Docker Compose
 
 ```bash
