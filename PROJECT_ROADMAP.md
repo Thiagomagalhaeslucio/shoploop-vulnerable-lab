@@ -4,6 +4,12 @@
 > Este arquivo é a memória do projeto: o que existe, por que foi decidido assim,
 > o que falta e como validar. Ele é atualizado a cada bloco entregue.
 
+## Situação (31/12/2026)
+
+A ideia de transformar a ShopLoop na plataforma Brecha **foi deixada de lado**.
+O código continua no repositório e os testes passam, mas não há próximo passo
+planejado. As seções abaixo ficam como registro do que foi feito.
+
 ## O que é
 
 O repositório nasceu como **ShopLoop**, uma loja Flask vulnerável de propósito.
@@ -61,7 +67,7 @@ Agora ele contém duas coisas separadas:
 ## Como rodar
 
 ```
-git clone -b feat/plataforma-brecha https://github.com/Thiagomagalhaeslucio/shoploop-vulnerable-lab.git
+git clone https://github.com/Thiagomagalhaeslucio/shoploop-vulnerable-lab.git
 cd shoploop-vulnerable-lab
 python -m venv .venv
 .venv/bin/pip install -r backend/requirements.txt      # Windows: .venv\Scripts\pip

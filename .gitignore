@@ -20,3 +20,10 @@ htmlcov/
 # Dados da plataforma
 backend/instance*/
 .claude/
+
+# Segredos e arquivos locais
+.env
+.env.*
+*.key
+*.pem
+*.log

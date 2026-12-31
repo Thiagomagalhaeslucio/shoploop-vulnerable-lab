@@ -16,6 +16,14 @@ API Security e tópicos avançados (SSRF, SSTI, condição de corrida).
 Burp Suite/ZAP/curl/scripts próprios, e entender não só *como explorar*
 cada falha, mas *por que ela existe no código* e *como corrigi-la*.
 
+## E a pasta da Brecha?
+
+O repositório também guarda a **Brecha** (`backend/brecha/`), uma tentativa de
+transformar o laboratório numa plataforma de estudo com trilhas e progresso.
+Ela ficou **incompleta e está parada**: o que funciona está listado em
+[`PROJECT_ROADMAP.md`](PROJECT_ROADMAP.md). A parte pronta deste projeto é a
+ShopLoop.
+
 ## Como é por dentro
 
 A loja funciona de verdade (catálogo, carrinho, cupons, pedidos), e junto dela fica um catálogo de exercícios que guarda o seu progresso.
@@ -117,7 +125,8 @@ Nenhuma dessas credenciais corresponde a pessoas reais.
 
 ```
 vulnerable-web-lab/
-├── backend/            # aplicação Flask (app/), testes (tests/), wsgi.py
+├── backend/            # ShopLoop (app/, tests/, wsgi.py) e Brecha (brecha/, content/, tests_brecha/)
+├── run.py              # sobe Brecha, Campo e ShopLoop juntos
 ├── docs/                # toda a documentação (ver abaixo)
 ├── Dockerfile
 ├── docker-compose.yml
@@ -146,7 +155,7 @@ cd backend
 pytest tests/ -v
 ```
 
-A suíte tem 46 testes em três grupos:
+A ShopLoop tem 49 testes em três grupos (a pasta `tests_brecha/` tem mais 8, da Brecha):
 
 - `tests/functional/` — a aplicação funciona de ponta a ponta, sem explorar nada.
 - `tests/exploits/` — um teste por exercício (ou mais), reproduzindo o exploit automaticamente.

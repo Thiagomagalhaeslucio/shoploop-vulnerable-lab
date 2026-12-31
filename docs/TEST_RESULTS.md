@@ -1,13 +1,13 @@
 # Registro de Execução dos Testes
 
-Última execução registrada: **2026-10-24**, ambiente local (Python 3.14,
+Última execução registrada: **2026-12-31**, ambiente local (Python 3.14,
 venv do projeto), comando:
 
 ```
-cd backend && pytest tests/ -v
+cd backend && pytest -v
 ```
 
-**Resultado: 46 passed in 16.58s**
+**Resultado: 57 passed** (49 da ShopLoop em `tests/` e 8 da Brecha em `tests_brecha/`)
 
 | Suíte | Arquivo | Testes | Resultado |
 |---|---|---|---|
@@ -16,8 +16,8 @@ cd backend && pytest tests/ -v
 | Exploits — Autorização | `tests/exploits/test_authz_exploits.py` | 5 | ✅ todos passando |
 | Exploits — Fundamentos | `tests/exploits/test_fundamentals_exploits.py` | 4 | ✅ todos passando |
 | Exploits — API | `tests/exploits/test_api_exploits.py` | 5 | ✅ todos passando |
-| Exploits — Arquivos | `tests/exploits/test_files_exploits.py` | 3 | ✅ todos passando |
-| Exploits — Avançado | `tests/exploits/test_advanced_exploits.py` | 3 | ✅ todos passando |
+| Exploits — Arquivos | `tests/exploits/test_files_exploits.py` | 5 | ✅ todos passando |
+| Exploits — Avançado | `tests/exploits/test_advanced_exploits.py` | 4 | ✅ todos passando |
 | Correções verificadas | `tests/fixes/test_fixes.py` | 7 | ✅ todos passando |
 
 Nenhum teste foi marcado como `xfail`/`skip`. O teste de SSRF

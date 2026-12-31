@@ -1,0 +1,9 @@
+# Nada de dados locais, chaves ou ambiente dentro da imagem
+**/.venv
+**/instance
+**/instance-*
+**/__pycache__
+**/.pytest_cache
+**/*.db
+**/*.key
+**/.env*
