@@ -1,0 +1,74 @@
+# Roadmap do projeto — plataforma Brecha
+
+> **Se você está retomando este trabalho em outra máquina ou sessão, comece aqui.**
+> Este arquivo é a memória do projeto: o que existe, por que foi decidido assim,
+> o que falta e como validar. Ele é atualizado a cada bloco entregue.
+
+## O que é
+
+O repositório nasceu como **ShopLoop**, uma loja Flask vulnerável de propósito.
+Agora ele contém duas coisas separadas:
+
+| Parte | Pasta | Porta | Papel |
+| --- | --- | --- | --- |
+| **Brecha** (plataforma) | `backend/brecha/` | `127.0.0.1:5000` | Trilhas, laboratórios, desafios, XP, revisão, arsenal, portfólio. **Código seguro.** |
+| **Campo** (alvos dos labs web) | `backend/brecha/range.py` | `localhost:5001` | Expõe os alvos dos laboratórios para curl, Burp, sqlmap e scripts |
+| **ShopLoop** (alvo clássico) | `backend/app/` | `127.0.0.1:5002` | A loja original, vulnerável de propósito, com 25 exercícios |
+
+## Auditoria do projeto original (30/12/2026)
+
+### O que valia preservar
+- ShopLoop funciona de ponta a ponta, com 25 falhas reais, comentadas no código e documentadas.
+- 46 testes automatizados, incluindo exploits e provas de correção.
+- SQL escrito à mão sem ORM: bom para ensinar onde a consulta vira vulnerável.
+
+### Problemas encontrados
+| # | Problema | Gravidade | Destino |
+| --- | --- | --- | --- |
+| 1 | Plataforma e alvo no mesmo processo, banco e `SECRET_KEY`: qualquer SQLi/SSTI/JWT forjado alterava também o progresso | Alta | Separação em processos, bancos, chaves e origens diferentes |
+| 2 | SSTI-01 executava Python arbitrário no computador do aluno | Alta | `SandboxedEnvironment` com objeto de configuração fictício |
+| 3 | PT-01/FILES-01 liam e gravavam qualquer arquivo do host | Alta | Confinados a uma "jaula" dentro de `instance/` |
+| 4 | SSRF-01 aceitava `http://127.0.0.1.evil.test/` e podia sair para a internet | Média | Resolução do destino limitada ao próprio laboratório |
+| 5 | Progresso autodeclarado em um `<select>`: marcava "concluído" sem fazer nada | Alta (produto) | Validação no servidor, por laboratório |
+| 6 | "Laboratórios" eram cartões de texto apontando para arquivos `.md` | Alta (produto) | Motor de laboratórios com ambientes interativos |
+| 7 | Teste de PT-01 falhava no Windows (arquivo aberto na hora de apagar) | Baixa | Corrigido fechando a resposta |
+| 8 | Sem teoria, avaliação, revisão, gamificação, biblioteca ou portfólio | Alta (produto) | Implementado na Brecha |
+
+## Decisões de arquitetura
+
+1. **Flask + SQLite + Jinja, sem SPA e sem build.** A stack existente dá conta. JavaScript em
+   módulos ES nativos, carregados só na tela que usa (cada ambiente de laboratório é um módulo).
+2. **Três servidores, três origens.** A plataforma responde em `127.0.0.1`, o Campo em `localhost`:
+   hosts diferentes, logo cookies não se misturam.
+3. **Nenhum laboratório executa nada no host.** Shell, rede, nuvem e "navegador da vítima" são
+   simuladores em Python. O código que o aluno escreve nos labs de programação segura roda num
+   interpretador próprio (AST com lista de permissões), em processo separado e com tempo limite.
+4. **Falha real, contenção real.** Os labs web têm SQL injetável de verdade (SQLite por instância),
+   Jinja injetável de verdade (sandbox), corrida de verdade (threads). O que é simulado é o entorno.
+5. **Flags e dados por instância.** Cada laboratório iniciado gera sementes próprias: IPs, horários,
+   senhas e flags mudam. Copiar resposta de outra pessoa não funciona.
+6. **Conteúdo é arquivo.** Trilhas, aulas, questões e arsenal ficam em `backend/content/` (YAML e
+   Markdown). Um laboratório novo é um arquivo Python em `backend/brecha/labs/`, descoberto sozinho.
+7. **XP só nasce no servidor**, com chave única por atividade: repetir não rende de novo.
+
+## Identidade
+
+- **Nome:** Brecha — *encontre, entenda, feche.* A metáfora visual é a fenda que se fecha conforme você avança.
+- **Cores:** grafite frio de base; âmbar de fósforo (P3, dos terminais antigos) como cor de marca;
+  verde só para acerto; vermelho só para erro ou perigo; azul para informação técnica; cada trilha tem uma cor fixa.
+- **Fontes:** Bricolage Grotesque (títulos), IBM Plex Sans (interface), JetBrains Mono (dados e código). Todas OFL, servidas localmente.
+
+## Estado
+
+(ver a seção "Progresso" no fim, atualizada a cada entrega)
+
+## Progresso
+
+- [x] Auditoria e decisões
+- [ ] Base segura da plataforma
+- [ ] Motor de laboratórios e ambientes
+- [ ] Laboratórios
+- [ ] Trilhas, aulas, avaliações, revisão
+- [ ] Desafios, gamificação, arsenal, portfólio, admin
+- [ ] ShopLoop: contenção e provas verificáveis
+- [ ] Testes, documentação

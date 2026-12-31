@@ -16,3 +16,7 @@ htmlcov/
 # Editor / SO
 .DS_Store
 *.swp
+
+# Dados da plataforma
+backend/instance*/
+.claude/
